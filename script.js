@@ -342,7 +342,7 @@ async function runFakeError() {
 
   fakeErrorOverlay.classList.add("fake-success");
   fakeErrorIcon.textContent = "😜";
-  fakeErrorLabel.textContent = "HEHE";
+  fakeErrorLabel.textContent = "PRANK";
   fakeErrorTitle.textContent = "Bercanda";
   fakeErrorText.textContent =
     "Jawaban diterima dengan tingkat kejujuran sebesar 1000%.";
@@ -409,7 +409,7 @@ claimForm.addEventListener("submit", (event) => {
 
   if (!name.trim()) {
     errorMessage.textContent =
-      "Namanya belum diisi. Masa sistemnya harus menebak juga 😭";
+      "Namanya belum diisi. Masa sistemnya harus nebak juga 😭";
 
     recipientName.focus();
     return;
@@ -417,7 +417,7 @@ claimForm.addEventListener("submit", (event) => {
 
   if (!isValidRecipient(name)) {
     errorMessage.textContent =
-      "Nama tidak dikenali. Kemungkinan kamu bukan Warda yang kami cari 👀";
+      "Nama tidak dikenali. Kemungkinan kamu bukan yang kami cari 👀";
 
     recipientName.focus();
     return;
