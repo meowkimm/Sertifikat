@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Klaim Sertifikat</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Gaegu:wght@400;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="claim-body">
+
+  <div
+    class="confetti"
+    id="confetti"
+    aria-hidden="true"
+  ></div>
+
+  <section class="loading-screen" id="loadingScreen">
+    <div class="loading-card">
+      <div class="loading-icon" id="loadingIcon">🔍</div>
+
+      <p class="eyebrow">MEMUAT SISTEM</p>
+
+      <h1 id="loadingTitle">
+        Menghubungi panitia...
+      </h1>
+
+      <p id="loadingText">
+        Harap jangan menutup halaman ini.
+      </p>
+
+      <div class="progress-track">
+        <div
+          class="progress-fill"
+          id="progressFill"
+        ></div>
+      </div>
+
+      <p class="progress-number" id="progressNumber">
+        0%
+      </p>
+    </div>
+  </section>
+
+  <main
+    class="page-shell"
+    id="claimPage"
+    hidden
+  >
+    <section class="hero">
+      <div class="badge">
+        🏆 Portal Klaim Resmi dari Orang Ganteng
+      </div>
+
+      <h1>
+        Ada sertifikat yang<br>
+        <span>menunggu diklaim.</span>
+      </h1>
+
+      <p>
+        Portal ini dibuat karena panitia tidak percaya begitu saja
+        kepada siapa pun yang mengaku sebagai penerima sertifikat.
+        Oleh karena itu, diperlukan proses verifikasi yang singkat.
+      </p>
+
+      <div class="mini-note">
+        <span>⚠️</span>
+
+        <p>
+          Sertifikat hanya dapat diklaim oleh manusia yang namanya
+          tertera. Dilarang mengaku-ngaku, menyamar, atau membawa
+          identitas teman.
+        </p>
+      </div>
+    </section>
+
+    <section class="claim-card" id="claimCard">
+      <div class="card-heading" id="cardHeading">
+        <div class="icon">🎁</div>
+
+        <div>
+          <p class="eyebrow">
+            LANGKAH TERAKHIR
+          </p>
+
+          <h2>
+            Konfirmasi identitas penerima
+          </h2>
+        </div>
+      </div>
+
+      <!-- FORM NAMA -->
+      <form id="claimForm" novalidate>
+        <label for="recipientName">
+          Nama lengkap penerima
+        </label>
+
+        <input
+          id="recipientName"
+          name="recipientName"
+          type="text"
+          autocomplete="name"
+          placeholder="Isi nama lengkap yaaa..."
+          required
+        >
+
+        <p class="helper">
+          Petunjuk: Wanong, Petet, Duyung
+        </p>
+
+        <button type="submit" class="primary-btn">
+          <span>Konfirmasi</span>
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <p
+          class="error-message"
+          id="errorMessage"
+          role="alert"
+        ></p>
+      </form>
+
+      <!-- HASIL SERTIFIKAT -->
+      <div
+        class="success-panel"
+        id="successPanel"
+        hidden
+      >
+        <div class="success-icon">✓</div>
+
+        <p class="eyebrow">
+          IDENTITAS TERKONFIRMASI
+        </p>
+
+        <h2>
+          Selamat, Warda! 🎉
+        </h2>
+
+        <p>
+          Dengan ini kamu resmi menjadi
+          <strong>Juara 1 Lomba Menebak</strong>.
+          Setelah melalui proses yang tidak penting tetapi cukup panjang,
+          sertifikat akhirnya dapat diambil.
+        </p>
+
+        <div class="certificate-preview">
+          <img
+            src="sertifikat.png"
+            alt="Sertifikat Juara 1 Lomba Menebak atas nama Warda Ustadzah Amalia"
+          >
+        </div>
+
+        <button
+          type="button"
+          class="download-btn"
+          id="downloadButton"
+        >
+          <span>📄 Unduh sertifikat PDF</span>
+          <span aria-hidden="true">↓</span>
+        </button>
+
+        <p class="signed">
+          Diberikan dengan penuh keyakinan oleh<br>
+          <strong>Muhammad Rizky Adianto</strong>
+          · 11 Juli 2026
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- POPUP VERIFIKASI -->
+  <div
+    class="popup-overlay"
+    id="popupOverlay"
+    hidden
+  >
+    <div class="popup-card" id="popupCard">
+      <div
+        class="popup-emoji"
+        id="popupEmoji"
+      >
+        🤨
+      </div>
+
+      <p class="eyebrow" id="popupEyebrow">
+        VERIFIKASI IDENTITAS
+      </p>
+
+      <h2 id="popupTitle">
+        Yakin?
+      </h2>
+
+      <p id="popupText">
+        Coba dipikirkan lagi dengan matang.
+      </p>
+
+      <div
+        id="popupInputArea"
+        hidden
+      >
+        <input
+          type="text"
+          id="popupAnswer"
+          placeholder="Masukkan jawaban..."
+          autocomplete="off"
+        >
+
+        <p
+          class="popup-error"
+          id="popupError"
+        ></p>
+      </div>
+
+      <div class="popup-buttons">
+        <button
+          type="button"
+          class="popup-secondary"
+          id="popupCancel"
+        >
+          Tidak jadi
+        </button>
+
+        <button
+          type="button"
+          class="popup-primary"
+          id="popupNext"
+        >
+          Yakin
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOADING VERIFIKASI JAWABAN -->
+  <div
+    class="verify-overlay"
+    id="verifyOverlay"
+    hidden
+  >
+    <div class="verify-card">
+      <div class="verify-spinner"></div>
+
+      <p class="eyebrow">
+        PEMERIKSAAN JAWABAN
+      </p>
+
+      <h2 id="verifyTitle">
+        Memeriksa jawaban...
+      </h2>
+
+      <p id="verifyText">
+        Sistem sedang menentukan tingkat kegantengan jawaban.
+      </p>
+
+      <div class="progress-track">
+        <div
+          class="progress-fill"
+          id="verifyProgress"
+        ></div>
+      </div>
+
+      <p
+        class="progress-number"
+        id="verifyNumber"
+      >
+        0%
+      </p>
+    </div>
+  </div>
+
+  <!-- FAKE ERROR -->
+  <div
+    class="fake-error-overlay"
+    id="fakeErrorOverlay"
+    hidden
+  >
+    <div class="fake-error-card">
+      <div class="fake-error-icon" id="fakeErrorIcon">
+        ✕
+      </div>
+
+      <p class="fake-error-label" id="fakeErrorLabel">
+        SYSTEM ERROR
+      </p>
+
+      <h2 id="fakeErrorTitle">
+        Jawaban terlalu benar
+      </h2>
+
+      <p id="fakeErrorText">
+        Sistem mengalami kebingungan dan krisis kepercayaan.
+      </p>
+    </div>
+  </div>
+
+  <!-- ACHIEVEMENT -->
+  <div
+    class="achievement-overlay"
+    id="achievementOverlay"
+    hidden
+  >
+    <div class="achievement-card">
+      <div class="achievement-trophy">🏆</div>
+
+      <p class="eyebrow">
+        ACHIEVEMENT UNLOCKED
+      </p>
+
+      <h2>
+        Kesabaran Level Maksimal
+      </h2>
+
+      <p>
+        Berhasil melewati proses verifikasi yang sebenarnya
+        tidak perlu sepanjang ini.
+      </p>
+
+      <div class="achievement-stats">
+        <div>
+          <span>+100</span>
+          <small>Kesabaran</small>
+        </div>
+
+        <div>
+          <span>+200</span>
+          <small>Kejujuran</small>
+        </div>
+
+        <div>
+          <span>+999</span>
+          <small>Aura Juara</small>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="achievement-button"
+        id="achievementButton"
+      >
+        Ambil sertifikat →
+      </button>
+    </div>
+  </div>
+
+  <div
+    class="download-overlay"
+    id="downloadOverlay"
+    hidden
+  >
+    <div class="download-popup-card">
+      <div class="popup-emoji" id="downloadEmoji">
+        📥
+      </div>
+
+      <p class="eyebrow">
+        KONFIRMASI DOWNLOAD
+      </p>
+
+      <h2 id="downloadTitle">
+        Yakin mau diunduh?
+      </h2>
+
+      <p id="downloadText">
+        Sertifikat ini akan masuk ke perangkatmu.
+      </p>
+
+      <button
+        type="button"
+        class="download-confirm-button"
+        id="downloadConfirmButton"
+      >
+        Yakin
+      </button>
+    </div>
+  </div>
+
+  <div
+    class="toast"
+    id="toast"
+    hidden
+  >
+    <span>🏆</span>
+
+    <div>
+      <strong>Achievement Complete</strong>
+      <p>Berhasil dikerjain oleh Muhammad Rizky Adianto.</p>
+    </div>
+  </div>
+
+  <!-- LINK DOWNLOAD ASLI -->
+  <a
+    href="Sertifikat.pdf"
+    download
+    id="realDownloadLink"
+    hidden
+  >
+    Download
+  </a>
+
+  <footer>
+    Dibuat dengan keseriusan 12% dan kebanggaan 88%.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
