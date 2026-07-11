@@ -690,10 +690,6 @@ footer {
   }
 }
 
-/* =================================
-   LOADING SCREEN
-================================= */
-
 .loading-screen,
 .verify-overlay,
 .fake-error-overlay,
@@ -808,9 +804,6 @@ footer {
   }
 }
 
-/* =================================
-   POPUP VERIFIKASI
-================================= */
 
 .popup-overlay {
   position: fixed;
@@ -1019,10 +1012,6 @@ footer {
   background: var(--blue);
 }
 
-
-/* =================================
-   ACHIEVEMENT RESPONSIVE
-================================= */
 
 .achievement-overlay {
   position: fixed;
